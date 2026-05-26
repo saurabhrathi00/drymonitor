@@ -1,0 +1,63 @@
+name: ac_dryness_tester
+description: "DryMonitor — Check if your AC is drying out your room. Monitor humidity & get health tips."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  geolocator: ^13.0.2
+  http: ^1.4.0
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.2
+  smooth_page_indicator: ^1.2.1
+  iconsax_flutter: ^1.0.0
+  share_plus: ^10.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+  flutter_native_splash: ^2.4.6
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/
+
+# App Icon Configuration
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icons/app_icon.png"
+  adaptive_icon_background: "#1B5E20"
+  adaptive_icon_foreground: "assets/icons/app_icon_foreground.png"
+  min_sdk_android: 21
+  remove_alpha_ios: true
+  web:
+    generate: true
+    image_path: "assets/icons/app_icon.png"
+
+# Native Splash Screen Configuration
+flutter_native_splash:
+  color: "#F8F9FA"
+  color_dark: "#0F1218"
+  image: "assets/icons/splash_icon.png"
+  image_dark: "assets/icons/splash_icon.png"
+  android_12:
+    color: "#F8F9FA"
+    color_dark: "#0F1218"
+    icon_background_color: "#F8F9FA"
+    icon_background_color_dark: "#0F1218"
+    image: "assets/icons/splash_icon.png"
+    image_dark: "assets/icons/splash_icon.png"
+  ios: true
+  android: true
+  web: true

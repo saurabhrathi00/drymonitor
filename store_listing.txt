@@ -1,0 +1,52 @@
+APP NAME: DryMonitor
+
+SHORT DESCRIPTION (80 chars):
+Check if your AC is drying out your room. Monitor humidity & get health tips.
+
+FULL DESCRIPTION:
+
+Is your air conditioner making your room too dry? DryMonitor helps you find out.
+
+DryMonitor uses your local weather data and AC usage patterns to estimate how much humidity your air conditioner removes from your room. In seconds, you'll know if your indoor air is too dry — and what to do about it.
+
+HOW IT WORKS:
+1. Enter your room size, AC type, capacity, and daily runtime
+2. DryMonitor fetches real-time weather data for your location
+3. Get an instant dryness risk assessment with estimated indoor humidity
+
+WHAT YOU GET:
+- Estimated indoor humidity percentage
+- Dryness risk level: High, Moderate, or Good
+- Visual comparison (desert-dry or forest-fresh)
+- Health symptoms you may experience (dry throat, dry skin, itchy eyes, poor sleep)
+- Actionable recommendations tailored to your results
+
+SMART RECOMMENDATIONS:
+- Best humidifier types and how to use them
+- Indoor plants that increase humidity (Areca Palm, Peace Lily, Boston Fern, Snake Plant)
+- How to use a bowl of water safely (with mosquito prevention tips)
+- Optimal AC temperature settings to reduce dryness
+- Hydration tips for AC-heavy environments
+
+DESIGNED FOR:
+- AC users in hot climates (India, Middle East, Southeast Asia)
+- People experiencing dry throat, dry skin, or dry eyes from AC
+- Parents with babies in air-conditioned rooms
+- Anyone who wants to breathe better indoors
+
+FEATURES:
+- No account or sign-up required
+- Works offline after weather fetch
+- Beautiful light and dark mode
+- Smooth, premium animations
+- Privacy-first: no data stored on servers
+
+KEYWORDS (for store optimization):
+AC dryness, air conditioner humidity, room humidity checker, dry air monitor,
+AC health effects, indoor humidity, dry throat AC, dry skin air conditioner,
+humidifier recommendation, room dryness test, AC moisture loss, humidity calculator,
+air dryness check, AC dryness tester, indoor air quality
+
+CATEGORY: Health & Fitness / Weather / Tools
+
+PRIVACY POLICY URL: [TODO — host at your domain]
