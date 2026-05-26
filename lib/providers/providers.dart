@@ -86,9 +86,9 @@ class AnalysisNotifier extends StateNotifier<AnalysisState> {
 
     try {
       // Step 1: Get location
-      state = state.copyWith(progress: 0.2);
       final locationService = _ref.read(locationServiceProvider);
       final position = await locationService.getCurrentPosition();
+      state = state.copyWith(progress: 0.2);
 
       // Step 2: Fetch weather
       state = state.copyWith(progress: 0.5);

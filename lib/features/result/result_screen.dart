@@ -17,11 +17,18 @@ import 'widgets/forest_scene.dart';
 import 'widgets/humidity_indicator.dart';
 import 'widgets/symptom_chip.dart';
 
-class ResultScreen extends ConsumerWidget {
+class ResultScreen extends ConsumerStatefulWidget {
   const ResultScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ResultScreen> createState() => _ResultScreenState();
+}
+
+class _ResultScreenState extends ConsumerState<ResultScreen> {
+  bool _isSharing = false;
+
+  @override
+  Widget build(BuildContext context) {
     final analysis = ref.watch(analysisProvider);
     final result = analysis.result;
 
@@ -76,18 +83,24 @@ class ResultScreen extends ConsumerWidget {
                   AnimatedIconButton(
                     icon: Iconsax.export_1,
                     color: context.textPrimary,
-                    onTap: () {
-                      final r = result;
-                      Share.share(
-                        'My AC Dryness Check Results:\n\n'
-                        'Risk Level: ${r.levelLabel}\n'
-                        'Estimated Indoor Humidity: ${r.estimatedIndoorHumidity.toInt()}%\n'
-                        'Outdoor Humidity: ${r.outdoorHumidity.toInt()}%\n'
-                        'Temperature: ${r.temperature.toInt()}°C\n\n'
-                        '${r.environmentLabel} — ${r.description}\n\n'
-                        'Check your room\'s dryness with DryMonitor!',
-                        subject: 'DryMonitor - AC Dryness Results',
-                      );
+                    onTap: () async {
+                      if (_isSharing) return;
+                      _isSharing = true;
+                      try {
+                        final r = result;
+                        await Share.share(
+                          'My AC Dryness Check Results:\n\n'
+                          'Risk Level: ${r.levelLabel}\n'
+                          'Estimated Indoor Humidity: ${r.estimatedIndoorHumidity.toInt()}%\n'
+                          'Outdoor Humidity: ${r.outdoorHumidity.toInt()}%\n'
+                          'Temperature: ${r.temperature.toInt()}°C\n\n'
+                          '${r.environmentLabel} — ${r.description}\n\n'
+                          'Check your room\'s dryness with DryMonitor!',
+                          subject: 'DryMonitor - AC Dryness Results',
+                        );
+                      } finally {
+                        _isSharing = false;
+                      }
                     },
                   ),
                 ],

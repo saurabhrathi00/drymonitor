@@ -48,6 +48,7 @@ class _AnalyzingScreenState extends ConsumerState<AnalyzingScreen> {
     });
     _progressTimer = Timer.periodic(const Duration(milliseconds: 80), (_) {
       if (!mounted) return;
+      final providerProgress = ref.read(analysisProvider).progress;
       if (_dataReady) {
         if (_smoothProgress < 1.0) {
           setState(() {
@@ -55,8 +56,8 @@ class _AnalyzingScreenState extends ConsumerState<AnalyzingScreen> {
             if (_smoothProgress > 1.0) _smoothProgress = 1.0;
           });
         }
-      } else {
-        // Keep crawling slowly — never fully stops, slows down as it approaches 95%
+      } else if (providerProgress > 0) {
+        // Only crawl after location permission is granted (progress > 0)
         final remaining = 0.95 - _smoothProgress;
         if (remaining > 0.01) {
           setState(() {
